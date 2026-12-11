@@ -41,3 +41,19 @@ Open the local URL printed by Streamlit (normally http://127.0.0.1:8501). Light/
 Run dashboard checks with `python -m unittest dashboard_checks -v`. CI runs both core and dashboard tests. No hosted deployment or clinical validation is claimed.
 
 [![Tests](https://github.com/Devil-506/EdgeAI-Benchmark-Lab/actions/workflows/tests.yml/badge.svg)](https://github.com/Devil-506/EdgeAI-Benchmark-Lab/actions/workflows/tests.yml)
+
+
+## V3 — Reproducible engineering evidence
+
+Repeat FP32/INT8 measurements at batch sizes 1, 8 and 32, with three trials per size and alternating execution order. Record host architecture, runtime versions, quantization backend, latency and numerical deviation. No speedup threshold is asserted because results depend on hardware.
+
+Run `python validation.py` after installing the core requirements. The Tests workflow also uploads the generated JSON and installed dependency versions as the **engineering-evidence** artifact. Results are computed, not hard-coded; artifacts expire after 30 days.
+
+### Local dashboard container
+
+```bash
+docker build -f Dockerfile.dashboard -t medtech-dashboard .
+docker run --rm -p 127.0.0.1:8501:8501 medtech-dashboard
+```
+
+Open http://127.0.0.1:8501. A manually triggered container smoke-test workflow is included. No public deployment is implied. See [security notes](SECURITY.md).
