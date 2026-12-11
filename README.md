@@ -25,3 +25,19 @@ Automated checks in test_main.py; CI uses Python 3.11. Synthetic experiments are
 ## Next steps
 
 Validate on appropriately licensed real-world data or hardware, document failure modes and verify security and performance. Never commit patient data or secrets.
+
+
+## Interactive dashboard — Quantization benchmark studio
+
+Measure CPU inference latency, p95, serialized state size and numerical discrepancy for FP32 and INT8 models on the machine running the dashboard.
+
+```bash
+python -m pip install -r requirements-dashboard.txt
+python -m streamlit run dashboard.py
+```
+
+Open the local URL printed by Streamlit (normally http://127.0.0.1:8501). Light/dark themes are available in Streamlit settings. No credentials or patient data are required. The dashboard uses the same computational functions as the CLI.
+
+Run dashboard checks with `python -m unittest dashboard_checks -v`. CI runs both core and dashboard tests. No hosted deployment or clinical validation is claimed.
+
+[![Tests](https://github.com/Devil-506/EdgeAI-Benchmark-Lab/actions/workflows/tests.yml/badge.svg)](https://github.com/Devil-506/EdgeAI-Benchmark-Lab/actions/workflows/tests.yml)
