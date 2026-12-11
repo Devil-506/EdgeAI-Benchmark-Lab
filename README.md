@@ -2,7 +2,7 @@
 
 CPU inference benchmark comparing FP32 and dynamic INT8 PyTorch models.
 
-**Status:** Educational engineering prototype using synthetic data only. AI-assisted implementation; review before claiming independent authorship. Not clinically validated or suitable for patient care or safety-critical deployment.
+**Status:** Educational engineering prototype with a synthetic interactive demo and a separate public-dataset benchmark. AI-assisted implementation; review before claiming independent authorship. Not clinically validated or suitable for patient care or safety-critical deployment.
 
 ## Quick start
 
@@ -73,3 +73,15 @@ flowchart LR
 ```
 
 Project-specific accent, native light/dark mode, interactive engineering evidence and JSON export. The [Browser demonstration workflow](https://github.com/Devil-506/EdgeAI-Benchmark-Lab/actions/workflows/browser.yml) generates real desktop and mobile screenshots by executing the main demo. Download the application-screenshots artifact from a successful run. Browser smoke checks are not a full usability audit.
+
+
+## V5 — Public dataset benchmark: UCI handwritten digits (scikit-learn bundled dataset)
+
+UCI Optical Recognition of Handwritten Digits, https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits; scikit-learn load_digits https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html. Train an MLP on the bundled 1,797-example subset and quantify the actual classification accuracy difference between FP32 and INT8. No Raspberry Pi claims.
+
+```bash
+python -m pip install -r requirements-public.txt
+python public_benchmark.py
+```
+
+The separate [public benchmark workflow](https://github.com/Devil-506/EdgeAI-Benchmark-Lab/actions/workflows/public-benchmark.yml) downloads public data as needed and publishes only aggregate metrics and dependency versions. The interactive dashboard still uses synthetic data. No results are asserted until the workflow has actually completed. Raw datasets remain outside version control.
