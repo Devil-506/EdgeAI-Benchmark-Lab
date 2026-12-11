@@ -57,3 +57,19 @@ docker run --rm -p 127.0.0.1:8501:8501 medtech-dashboard
 ```
 
 Open http://127.0.0.1:8501. A manually triggered container smoke-test workflow is included. No public deployment is implied. See [security notes](SECURITY.md).
+
+
+## V4 — Edge inference performance console
+
+Configure iterations → measure FP32 and INT8 → compare trade-offs
+
+```mermaid
+flowchart LR
+    N0["Untrained MLP"]
+    N1["FP32 and INT8"]
+    N2["Warmup and timing"]
+    N3["Latency and size report"]
+    N0 --> N1 --> N2 --> N3
+```
+
+Project-specific accent, native light/dark mode, interactive engineering evidence and JSON export. The [Browser demonstration workflow](https://github.com/Devil-506/EdgeAI-Benchmark-Lab/actions/workflows/browser.yml) generates real desktop and mobile screenshots by executing the main demo. Download the application-screenshots artifact from a successful run. Browser smoke checks are not a full usability audit.
