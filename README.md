@@ -1,6 +1,6 @@
 # EdgeAI Benchmark Lab
 
-[← Portfolio biomédical / Biomedical engineering portfolio](https://github.com/Devil-506/ai_chatbot_frontend/blob/main/PORTFOLIO.md)
+[← Profil GitHub / GitHub profile](https://github.com/Devil-506)
 
 CPU inference benchmark comparing FP32 and dynamic INT8 PyTorch models.
 
