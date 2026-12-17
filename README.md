@@ -38,6 +38,10 @@ flowchart LR
 
 Randomly initialized MLP → dynamic quantization → latency and serialized size. Warmup precedes timing; output delta is numerical agreement, not task accuracy. Optional ONNX export requires pip install onnx. Raspberry Pi and ONNX export remain unverified. Dynamic quantization API is deprecated in PyTorch 2.10; dependency bounded below 2.11 pending migration.
 
+## Compare your run with the published results
+
+Open **Engineering evidence** to inspect the saved measurements. Select **Run extended validation** to calculate a fresh set under the same conditions. The table shows both runs and their signed differences. Select **Export measurements CSV** to save the comparison. Measurements may vary by machine and library version.
+
 ## Reproduce the validation
 
 Repeat FP32/INT8 measurements at batch sizes 1, 8 and 32, with three trials per size and alternating execution order. Record host architecture, runtime versions, quantization backend, latency and numerical deviation. No speedup threshold is asserted because results depend on hardware.
