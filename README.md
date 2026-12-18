@@ -73,6 +73,17 @@ FP32 accuracy **97.33%**, INT8 **97.11%**, 450 held-out samples. Serialized stat
 
 [Permanent aggregate report](docs/public-benchmark-2026-12-18.json) · [Successful CI execution](https://github.com/Devil-506/EdgeAI-Benchmark-Lab/actions/runs/50263382834). This is a research benchmark, not clinical or embedded-device validation.
 
+## Physical Raspberry Pi 4 measurement protocol
+
+Run on your own Raspberry Pi 4 Model B with a supported 64-bit OS, using a Python environment compatible with the declared dependencies. The benchmark refuses to label an x86 runner as a Pi. It records board identity from the device tree, architecture, RAM, software versions, CPU temperature when available, and actual trained-model latency and accuracy.
+
+```sh
+python -m pip install -r requirements-public.txt
+python device_benchmark.py --require-pi4 --output pi4-results.json
+```
+
+Keep the same cooling and power configuration across runs; perform three runs and report each result. If dynamic quantization is unavailable on the installed ARM runtime, report that failure rather than silently switching hardware. This does not measure sensor acquisition, network, LLM inference, or whole-device power. No Pi 4 results are claimed until a physical run succeeds.
+
 ## Scope and development
 
 This educational prototype was developed with AI assistance. It has no clinical validation and should never guide patient care or safety-critical decisions. See the [security notes](SECURITY.md).
