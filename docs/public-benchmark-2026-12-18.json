@@ -1,0 +1,22 @@
+{
+  "dataset": "scikit-learn load_digits (UCI optical handwritten digits subset)",
+  "train_n": 1347,
+  "test_n": 450,
+  "fp32_accuracy": 0.9733333333333334,
+  "int8_accuracy": 0.9711111111111111,
+  "prediction_agreement": 0.9977777777777778,
+  "fp32_benchmark": {
+    "median_ms": 0.031108,
+    "p95_ms": 0.0323815,
+    "serialized_state_bytes": 71573
+  },
+  "int8_benchmark": {
+    "median_ms": 0.11960799999999999,
+    "p95_ms": 0.14289605,
+    "serialized_state_bytes": 22463
+  },
+  "torch": "2.10.0+cu128",
+  "engine": "x86",
+  "limitation": "Nonmedical benchmark, random split of bundled UCI subset, CPU host only.",
+  "evidence_run": "https://github.com/Devil-506/EdgeAI-Benchmark-Lab/actions/runs/50263382834"
+}
